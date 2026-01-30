@@ -47,3 +47,5 @@ Shortest path.
 ### Day 11: [Reactor](day11/README.md) 🌟🌟
 
 Graph, DFS, all paths.
+
+### Day 12: [Christmas Tree Farm](day12/README.md)
