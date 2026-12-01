@@ -7,7 +7,7 @@ fn build(input: &str) -> Vec<u64> {
     input.lines().map(|line| line.parse().unwrap()).collect()
 }
 
-fn most_common_ids_product(ids: &[u64]) -> u64 {
+fn occurences_counts(ids: &[u64]) -> Vec<(usize, u64)> {
     let mut occ_cnt = HashMap::<u64, usize>::new();
     // Count occurences.
     for id in ids {
@@ -21,11 +21,18 @@ fn most_common_ids_product(ids: &[u64]) -> u64 {
     occ_list.sort_by_key(|v| v.0);
 
     assert!(occ_list.len() >= 3);
+
+    occ_list
+}
+
+fn most_common_ids_product(ids: &[u64]) -> u64 {
+    let occ_list = occurences_counts(ids);
     occ_list[occ_list.len() - 3].1 * occ_list[occ_list.len() - 2].1 * occ_list[occ_list.len() - 1].1
 }
 
-fn part2(ids: &[u64]) -> i64 {
-    0
+fn least_common_ids_product(ids: &[u64]) -> u64 {
+    let occ_list = occurences_counts(ids);
+    occ_list[0].1 * occ_list[1].1 * occ_list[2].1
 }
 
 fn main() {
@@ -34,7 +41,7 @@ fn main() {
     let input_parsed = build(&input);
 
     println!("Part 1: {}", most_common_ids_product(&input_parsed));
-    println!("Part 2: {}", part2(&input_parsed));
+    println!("Part 2: {}", least_common_ids_product(&input_parsed));
 }
 
 #[cfg(test)]
@@ -50,6 +57,6 @@ mod tests {
 
     #[test]
     fn test_part2() {
-        assert_eq!(part2(&build(INPUT_TEST)), 0);
+        assert_eq!(least_common_ids_product(&build(INPUT_TEST)), 193050);
     }
 }
