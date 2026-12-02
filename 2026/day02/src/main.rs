@@ -49,11 +49,12 @@ fn longest_distance_possible(program: &str) -> usize {
     let mut current_idx = color_to_index('r');
 
     // While we have not done the whole program
-    while color_occurences != [0; 6] {
+    'outer: loop {
         let mut i = current_idx;
 
         // Check if there are occurrences of colors left, from furthest to closest
-        for _ in 0..6 {
+        loop {
+            // Found occurences for the closest possible color.
             if color_occurences[i] > 0 {
                 let dist_to_next = COLOR_TO_COLOR[current_idx][i];
                 dist += dist_to_next;
@@ -63,10 +64,12 @@ fn longest_distance_possible(program: &str) -> usize {
                 break;
             }
 
-            if i > 0 {
-                i -= 1;
-            } else {
-                i = 5;
+            // Equivalent to decrementing i, wrapping around at 0.
+            i = (i + 5) % 6;
+
+            // There are no occurences left, break out.
+            if i == current_idx {
+                break 'outer;
             }
         }
     }
