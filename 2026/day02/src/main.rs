@@ -57,8 +57,15 @@ fn longest_distance_possible(program: &str) -> usize {
             // Found occurences for the closest possible color.
             if color_occurences[i] > 0 {
                 let dist_to_next = COLOR_TO_COLOR[current_idx][i];
-                dist += dist_to_next;
-                color_occurences[i] -= 1;
+
+                // If we move from a color to the same, we can optimize by consuming all occurences at once.
+                if current_idx == i {
+                    dist += dist_to_next * color_occurences[i];
+                    color_occurences[i] = 0;
+                } else {
+                    dist += dist_to_next;
+                    color_occurences[i] -= 1;
+                }
 
                 current_idx = i;
                 break;
