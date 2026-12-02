@@ -7,3 +7,4 @@ Since we only have 6 colors, it's a small table of 6*6 that we can just hard-cod
 
 ## Part 2
 
+Solution isn't very good looking.

@@ -36,8 +36,42 @@ fn distance_travelled(program: &str) -> usize {
     dist
 }
 
-fn part2(program: &str) -> usize {
-    0
+fn longest_distance_possible(program: &str) -> usize {
+    // Count the occurences of each color.
+    let mut color_occurences: [usize; 6] = [0; 6];
+    for next_color in program.chars() {
+        let next_idx = color_to_index(next_color);
+        color_occurences[next_idx] += 1;
+    }
+
+    let mut dist = 0;
+
+    let mut current_idx = color_to_index('r');
+
+    // While we have not done the whole program
+    while color_occurences != [0; 6] {
+        let mut i = current_idx;
+
+        // Check if there are occurrences of colors left, from furthest to closest
+        for _ in 0..6 {
+            if color_occurences[i] > 0 {
+                let dist_to_next = COLOR_TO_COLOR[current_idx][i];
+                dist += dist_to_next;
+                color_occurences[i] -= 1;
+
+                current_idx = i;
+                break;
+            }
+
+            if i > 0 {
+                i -= 1;
+            } else {
+                i = 5;
+            }
+        }
+    }
+
+    dist
 }
 
 fn main() {
@@ -45,7 +79,7 @@ fn main() {
     io::stdin().read_to_string(&mut program).unwrap();
 
     println!("Part 1: {}", distance_travelled(&program));
-    println!("Part 2: {}", part2(&program));
+    println!("Part 2: {}", longest_distance_possible(&program));
 }
 
 #[cfg(test)]
@@ -60,7 +94,11 @@ mod tests {
         assert_eq!(distance_travelled("vvvvvv"), 35);
     }
 
-    // #[test]
-    // fn test_part2() {
-    // }
+    #[test]
+    fn test_part2() {
+        assert_eq!(longest_distance_possible("rybryb"), 32);
+        assert_eq!(longest_distance_possible("vrvbvg"), 33);
+        assert_eq!(longest_distance_possible("groovyyoyo"), 55);
+        assert_eq!(longest_distance_possible("roygbvroygbvroygbv"), 103);
+    }
 }
