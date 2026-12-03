@@ -6,3 +6,4 @@ Turned out relatively easy to go through all top-left corners, then top-right on
 
 ## Part 2
 
+Not so different from part 1, we just check for all top-left corners, all possible rotated squares. We limit to 90 degrees rotation, to avoid double-counting some squares.

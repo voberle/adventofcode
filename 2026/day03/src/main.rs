@@ -75,8 +75,68 @@ fn squares_count(map: &Grid) -> usize {
     cnt
 }
 
-fn part2(map: &Grid) -> usize {
-    0
+fn all_squares_count(map: &Grid) -> usize {
+    let mut cnt = 0;
+
+    for top_left_pos in 0..map.values.len() {
+        if !map.values[top_left_pos] {
+            continue;
+        }
+
+        // Top-left corner.
+        let top_left_col = map.col(top_left_pos);
+        let top_left_row = map.row(top_left_pos);
+
+        // Check for all possible top-right corners.
+        // To find the rotated squares, we need to look for top-right corners not only on the row,
+        // but in all the spots right of the top left.
+        for top_right_row in top_left_row..map.rows {
+
+            for top_right_col in top_left_col + 1..map.cols {
+                let top_right_pos = map.pos(top_right_row, top_right_col);
+                if !map.values[top_right_pos] {
+                    continue;
+                }
+
+                // No checks needed, right is always bigger than left here.
+                let diff_col = top_right_col - top_left_col;
+                let diff_row = top_right_row - top_left_row;
+
+                // Find the possible bottom horizontal border (only one as we look for a square).
+                let bottom_left_row = top_left_row + diff_col;
+                if bottom_left_row >= map.rows {
+                    continue;
+                }
+
+                if top_left_col < diff_row {
+                    continue;
+                }
+                let bottom_left_col = top_left_col - diff_row;
+
+                let bottom_right_row = top_right_row + diff_col;
+                if bottom_right_row >= map.rows {
+                    continue;
+                }
+
+                if top_right_col < diff_row {
+                    continue;
+                }
+                let bottom_right_col = top_right_col - diff_row;
+
+                let bottom_left_pos = map.pos(bottom_left_row, bottom_left_col);
+                let bottom_right_pos = map.pos(bottom_right_row, bottom_right_col);
+
+                // Check of the bottom has trees.
+                if map.values[bottom_left_pos] && map.values[bottom_right_pos] {
+                    // println!("({}, {}) - ({}, {})", top_left_row, top_left_col, top_right_row, top_right_col);
+                    // println!("({}, {}) - ({}, {})", bottom_left_row, bottom_left_col, bottom_right_row, bottom_right_col);
+                    cnt += 1;
+                }
+            }
+        }
+    }
+
+    cnt
 }
 
 fn main() {
@@ -85,7 +145,7 @@ fn main() {
     let map = Grid::build(&input);
 
     println!("Part 1: {}", squares_count(&map));
-    println!("Part 2: {}", part2(&map));
+    println!("Part 2: {}", all_squares_count(&map));
 }
 
 #[cfg(test)]
@@ -117,7 +177,24 @@ mod tests {
         assert_eq!(squares_count(&Grid::build(INPUT_TEST_10)), 30);
     }
 
-    // #[test]
-    // fn test_part2() {
-    // }
+    const INPUT_TEST_21: &str = include_str!("../resources/input_test_21");
+    const INPUT_TEST_22: &str = include_str!("../resources/input_test_22");
+    const INPUT_TEST_23: &str = include_str!("../resources/input_test_23");
+    const INPUT_TEST_24: &str = include_str!("../resources/input_test_24");
+    const INPUT_TEST_25: &str = include_str!("../resources/input_test_25");
+    const INPUT_TEST_26: &str = include_str!("../resources/input_test_26");
+    const INPUT_TEST_27: &str = include_str!("../resources/input_test_27");
+    const INPUT_TEST_28: &str = include_str!("../resources/input_test_28");
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_21)), 1);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_22)), 1);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_23)), 1);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_24)), 1);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_25)), 6);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_26)), 6);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_27)), 5);
+        assert_eq!(all_squares_count(&Grid::build(INPUT_TEST_28)), 196);
+    }
 }

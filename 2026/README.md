@@ -11,6 +11,6 @@ Counting occurences.
 ### Day 2: [Fulminating Farmland](day02/README.md) 🌟🌟
 
 
-### Day 3: [Foggy Forest](day03/README.md) 🌟
+### Day 3: [Foggy Forest](day03/README.md) 🌟🌟
 
 Finding squares.
